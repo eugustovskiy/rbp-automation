@@ -21,3 +21,8 @@ test-output/
 
 .env
 *.local.properties
+
+# Allure CLI, local history and stray results
+.allure/
+/history.jsonl
+${allure.results.directory}/
