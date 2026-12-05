@@ -26,13 +26,4 @@ public class HomePageTest extends BaseUiTest {
         // Проверим, что страница вообще отрендерилась
         Assert.assertTrue(driver.getPageSource().length() > 0, "Страница пустая!");
     }
-
-    @Test(description = "Проверка заведомо падающего сценария")
-    @Severity(SeverityLevel.NORMAL)
-    @Description("Тест заведомо падает для проверки отчетности и визуализации неудач")
-    public void testAlwaysFailingScenario() {
-        // Заведомо ложное утверждение - тест всегда падает
-        Assert.assertEquals("actual", "expected",
-            "Этот тест заведомо падает. Ожидаемый результат: expected, Фактический: actual");
-    }
 }
