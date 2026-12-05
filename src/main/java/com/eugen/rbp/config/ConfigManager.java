@@ -19,6 +19,10 @@ public class ConfigManager {
     }
 
     public static String getProperty(String key) {
+        String fromCommand = System.getProperty(key);
+        if (fromCommand != null) {
+            return fromCommand;
+        }
         return properties.getProperty(key);
     }
 
