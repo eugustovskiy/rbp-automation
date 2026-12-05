@@ -81,14 +81,26 @@ jobs:
           ref: gh-pages
           path: gh-pages
 
-      - name: Build Allure report with history
-        uses: simple-elf/allure-report-action@v1.7
+      - name: Restore Allure history
         if: always()
-        with:
-          allure_results: target/allure-results
-          allure_history: allure-history
-          gh_pages: gh-pages
-          keep_reports: 20
+        run: |
+          mkdir -p .allure/history/report
+          if [ -f gh-pages/history.jsonl ]; then
+            cp gh-pages/history.jsonl .allure/history/report/history.jsonl
+          fi
+
+      - name: Build Allure report
+        if: always()
+        run: mvn -B allure:report
+
+      - name: Prepare report for publishing
+        if: always()
+        run: |
+          mkdir -p publish
+          cp -r target/site/allure-maven-plugin/. publish/
+          if [ -f .allure/history/report/history.jsonl ]; then
+            cp .allure/history/report/history.jsonl publish/history.jsonl
+          fi
 
       - name: Publish Allure report to gh-pages
         uses: peaceiris/actions-gh-pages@v4
@@ -96,7 +108,7 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
-          publish_dir: allure-history
+          publish_dir: publish
 
       - name: Show application logs on failure
         if: failure()
