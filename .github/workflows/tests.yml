@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+  schedule:
+    # every night at 03:17 UTC
+    - cron: '17 3 * * *'
 
 env:
   # Pinned version of the application under test (merge of PR #382, 2026-11-26)
